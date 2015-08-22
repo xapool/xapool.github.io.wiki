@@ -1,0 +1,1 @@
+omitol.com wiki, powered by Github/Gollum.
