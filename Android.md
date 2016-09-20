@@ -11,3 +11,6 @@
 
 ### mtk preloader
 `dd if=/dev/block/mmcblk0boot0 of=/sdcard0/preloader.bin bs=512c count=512 skip=4`
+
+### mount system
+提示`Device or resource busy`时候,使用`mount -o rw,remount -t ext4 /dev/block/platform/soc.0/f9824900.sdhci/by-name/system`
