@@ -284,8 +284,8 @@ new Thread(new Runnable() {
 * 调用 wait() 方法的线程会进入阻塞等待状态，并释放该对象上的同步锁，直到其它持有同一对象锁的线程调用 notify()、notifyAll()唤醒或等待超时后恢复运行
 * wait() 和 notify() 方法的使用，this.wait() this.notify(),或者是互斥资源的对象来进行调用，notify() 方法一般放在同步代码块的最后
 * notify() 方法，通知的是一个在同一对象锁上被执行了 wait() 方法后，而处于阻塞等待状态的线程并允许获得锁，执行这个方法并不会真正释放该线程持有的对象锁，只是告诉在同一对象锁上等待的线程可以被唤醒了，直到synchronized代码块执行完才会释放锁
-* nofifyAll() 方法，通知的所有在同一对象锁上被执行了 wait() 方法后的线程去竞争来获得锁 
-  1. wait 的一般用法：
+* nofifyAll() 方法，通知的所有在同一对象锁上被执行了 wait() 方法后的线程去竞争来获得锁
+    1. wait 的一般用法:
 ``` java
 synchronized( lockObject )
 { 
@@ -297,7 +297,7 @@ synchronized( lockObject )
     //take the action here;
 }
 ```
-    2. notify 的一般用法：
+    2. notify 的一般用法:
 ``` java
 synchronized(lockObject) 
 {
@@ -363,6 +363,30 @@ try{
 * 在线程体中频繁的检查中断可能会导致程序执行效率低下，较少的检查则可能导致中断请求得不到及时响应，因此实际应用中需要平衡性能和响应灵敏性
 * 但是像 sleep、wait、notify、join 这些方法，本身就可能会抛出 InterruptedException，是因为这些方法会去检查中断标识位，如果中断了，就抛出一个中断异常，并清空中断标志
 * 所以当线程因调用这些方法，而处于阻塞状态时，调用线程的 interrupt() 方法就可以打破阻塞状态，抛出一个中断异常，执行 catch 块中的异常处理代码，如果在 catch 中并没有 return，那么线程就会继续向下执行直到完成退出，这就是说的打破阻塞状态，或唤醒
+* 如何中断一个线程，总结如下：
+  1. 在线程中设置一个 flag 标识，在线程体中的 while 循环里通过判断此标识来控制循环是否执行。但如果线程已经处于阻塞状态中，则此方法就无效了
+  2. 当线程处于阻塞状态时，针对不同的阻塞类型有不同的方法
+    1. 因调用 sleep wait 等方法(会抛出 InterruptedException 的方法)而进入阻塞状态，这种阻塞是可中断阻塞，可以通过 executor.shutdownNow()、thread.interrupt() 来中断，如果线程是通过 submit 方法提交的，可以使用其返回的 Future 对象的 future.cancle() 方法来中断
+    2. 因 IO 或等待同步锁的释放而进入的阻塞是不可中断的阻塞，使用以上方法是无法中断线程的.
+      1. 针对 IO 而陷入的阻塞，可以通过 close IO流，来中断阻塞。如果使用的是 NIO 的话，就不必要这样了，因为被阻塞的 NIO 通道会自动地响应中断
+      2. 如果同步代码块使用的是 ReentrantLock 的 lockInterruptibly() 方法，则线程因等待锁的释放而进入的阻塞状态是可以被中断的
+* 但如果一个线程运行时只是可能会产生阻塞的话，要想保证这个线程可被百分百中断，就得同时考虑被阻塞和没有阻塞这两种情况。一般固定的写法:
+```java
+public void run() {
+  try{
+    while(!Thread.interrupted()){
+      // do more work
+    }
+    // Exiting via while()
+  } catch(InterruptedException e) {
+      // thread was interrupted during sleep or wait.
+      // Exiting via InterruptedException
+    } finally {
+      // cleanup, if required
+    }
+}
+```
+* 但是这种写法过于繁琐，更好的选择是封装你的方法，在该方法上声明一个中断异常并在方法中判断中断标识位的状态，如果为 true，就抛出一个中断异常。线程体中调用这个方法时就能捕获该异常
 
 ## 数组
 * 数组用来存储一系列相同类型的数据

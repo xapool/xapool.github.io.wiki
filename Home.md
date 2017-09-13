@@ -9,7 +9,7 @@
 - [[Python]]
 
 ## Develop
-- [[Android Develop]]
+- [[Android Basics]]
 
 ## Algorithm
 
