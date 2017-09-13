@@ -4,6 +4,13 @@
 - [[iTerm-2]]
 - [[Android]]
 
-## Java
-- [[Java]]
+## Programming Language
+- [[Java Basics]]
+- [[Python]]
+
+## Develop
+- [[Android Develop]]
+
+## Algorithm
+
 

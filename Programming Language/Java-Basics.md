@@ -1,8 +1,8 @@
 ## 目录
 
 * [java 历史](#java-历史)
-* [Java 创世纪](#java-创世纪)
-* [Java 基本概念](#java-基本概念)
+* [java 创世纪](#java-创世纪)
+* [java 基本概念](#java-基本概念)
 * [java 变量](#java-变量)
 * [java 基本数据类型](#java-基本数据类型)
 * [java 运算符表达式](#java-运算符表达式)
@@ -284,10 +284,9 @@ new Thread(new Runnable() {
 * 调用 wait() 方法的线程会进入阻塞等待状态，并释放该对象上的同步锁，直到其它持有同一对象锁的线程调用 notify()、notifyAll()唤醒或等待超时后恢复运行
 * wait() 和 notify() 方法的使用，this.wait() this.notify(),或者是互斥资源的对象来进行调用，notify() 方法一般放在同步代码块的最后
 * notify() 方法，通知的是一个在同一对象锁上被执行了 wait() 方法后，而处于阻塞等待状态的线程并允许获得锁，执行这个方法并不会真正释放该线程持有的对象锁，只是告诉在同一对象锁上等待的线程可以被唤醒了，直到synchronized代码块执行完才会释放锁
-* nofifyAll() 方法，通知的所有在同一对象锁上被执行了 wait() 方法后的线程去竞争来获得锁
-* 
+* nofifyAll() 方法，通知的所有在同一对象锁上被执行了 wait() 方法后的线程去竞争来获得锁 
+  1. wait 的一般用法：
 ``` java
-wait 的一般用法：
 synchronized( lockObject )
 { 
    while( ! condition )
@@ -298,9 +297,8 @@ synchronized( lockObject )
     //take the action here;
 }
 ```
-
+    2. notify 的一般用法：
 ``` java
-notify 的一般用法：
 synchronized(lockObject) 
 {
     //establish_the_condition;

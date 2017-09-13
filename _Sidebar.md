@@ -1,3 +1,5 @@
-- [CheatSheet](#CheatSheet)
-- [Java](#Java)
+- [CheatSheet](#cheatsheet)
+- [Programming Language](#programming-language)
+- [Develop](#develop)
+- [Algorithm](#algorithm)
 
