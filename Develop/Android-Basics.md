@@ -558,6 +558,7 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * Cmd + Shift + U，大小写转换 
 * Cmd + 回车， 拆分行，添加字符串
 * Cmd + Shift + D, 唤出 Exynap 插件
+* [keyboard shortcuts](https://developer.android.com/studio/intro/keyboard-shortcuts.html?hl=zh-cn)
 
 ### 调试技巧
 * Menu → Analyze → Analyze Data Flow to Here 或 Cmd + Shift + A 查找此操作，分析选中的变量、参数或字段传递到此处的路径
@@ -566,5 +567,6 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * Ctrl + H 查看类的继承关系
 * Ctrl + O 查看类中所有方法，覆写方法
 * Cmd + F12 显示整个文件结构，方法和参数
+* Cmd + Alt + B 跳转到实现
 * 处在断点状态时，光标放在变量处，按Alt + F8，即可查看变量的内容或按住 Alt 键，单击字段或变量
 * 在断点上右键，取消Suspend的勾选，然后勾选上Log evaluated Expression，并在输入框中输入你要打印的日志信息，避免了修改代码
