@@ -88,7 +88,7 @@ boot 镜像的完整性，还需要依赖于特定设备的加载引导程序。
 
 一台 Android 设备是由硬件和软件组成，当按下开机键时系统从硬件到软件，在到最后进入 Android 系统，是一个完成的引导过程。以高通为例，在一个常规的引导过程中，CPU 引导芯片代码 PBL（Primary Boot Loader，类似于 x86 的 BIOS，有时也被成为 BootROM）从预定义的地方（固化在 ROM）开始执行，PBL由高通做好后烧写在芯片中，不可更改，是 RoT（Root of Trust，信任根）。使用烧录在fuse中的根公钥校验并加载引导程序 SBL1（Secondary Boot Loader），跳转到 sbl1 执行，SBL1 加载校验 APPSBL（aboot），最后 APPSBL 加载校验 boot 分区[^15]。内核启动后，会通过内核中的 dm-verity[^16] 功能模块校验系统分区的完整性。这样就完成了整个系统的安全引导。整个流程如图所示[^17]：
 
-![secureboot\_flow](./media/image2.png)
+![secureboot\_flow](/media/image2.png)
 
 目前 Android 一个完整的校验过程，分为两部分：
 
@@ -135,7 +135,7 @@ Bootloader 序是一种专门的，特定于硬件的程序，当设备首次通
 
 `user_keystore` 包含了用于验证的 RSA 公钥。以 CAF 代码 `LA.BR.1.3.2_rb3.14`分支为例，整个基本函数和逻辑执行如图所示：
 
-![boot\_verify\_flow](./media/image3.png)
+![boot\_verify\_flow](/media/image3.png)
 
 最终调用的 `verify_image_with_sig()` 采用的是 `user_keystore`中的公钥进行校验。而 `user_keystore` 的值由 `boot_verifier_init` 调用 `read_oem_keystore`，将
 `oem_keystore` 赋值 `user_keystore`。接着对 keystore 分区进行验证，如果验证通过，则将分区中的数据赋值 `user_keystore`。这样就完成了对 user
@@ -143,7 +143,7 @@ keystore 的利用。
 
 但是 `read_user_keystor()` 方法中调用 `verify_keystore` 验证 user keystore 时，在 `if-else` 判断中的 385 行因缺少花括号，导致无论验证成功与否，都会 `user_keystore` 进行赋值。具体代码如图所示：
 
-![issue\_code](./media/image4.png)
+![issue\_code](/media/image4.png)
 
 这样就造成了一个明显的安全漏洞，user keystore 不用经过 OEM 的签名也可以用于校验 boot 或 recovery 镜像。我们只需要自己签名生成 keystore.img 通过其它漏洞写入手机就可以绕过安全引导机制。
 
@@ -171,7 +171,7 @@ fastboot 模式等。代码中默认当同时按下音量上下键时，则进�
 
 Dm-verity 使用加密散列树提供块设备的透明完整性检查，每个块以 4k 的大小来划分，都有一个 SHA256 的值。树中的每个节点是加密 hash，其中叶节点包含物理数据块的 hash，并且中间节点包含其子节点的 hash。因为根节点中的哈希是基于所有其他节点的值，所以只有根哈希需要被信任才能验证树的其余部分。对任何一个节点块的改动都破坏整个加密 hash。整个哈希树的结构如图所示：
 
-![dm-verity\_hash-tree](./media/image5.png)
+![dm-verity\_hash-tree](/media/image5.png)
 
 验证时使用包含在 boot 分区中的 RSA 公钥来执行。设备块在运行时通过计算读取的块的哈希值并将其与散列树中的记录值进行比较来检查。如果值不匹配，则读取操作将导致 I/O 错误，指示文件系统已损坏。因为所有的检查都是由内核执行的，所以启动过程需要验证 boot.img 的完整性，以便验证引导工作。
 
@@ -186,7 +186,7 @@ hash 签名。被验证的目标分区，有着一个包含了哈希表和它自
 
 当系统启动过程中，检测到该标签，则会使用 `verity_key` 公钥加载校验该分区最后附加的元数据。如果签名验证通过，则文件系统管理器解析 dm-verity 映射表，并将其传递给 Linux 设备映射器，设备映射器使用映射表中包含的信息来创建虚拟的 dm-verity 块设备。然后将该虚拟块设备安装在 fstab 中指定的安装点上，代替相应的物理设备。因此，所有读自底层物理设备的数据都会用预先生成的散列树进行透明验证。对设备任何修改或添加文件，甚至将分区重新挂载为读写都会导致完整性验证和 I/O 错误。虚拟设备的挂载如图所示：
 
-![dm-verity-virutal-block-device-mounted](./media/image6.png)
+![dm-verity-virutal-block-device-mounted](/media/image6.png)
 
 但是因为具体的实现方式原因，用于校验的 RSA 公钥 `verity_key`，直接被放在了 ramdisk中。这给了替换该公钥文件进行攻击的可能性。而且对目标设备是否进行校验，也直接用明 verify 签进行判断，这也是一个明显的安全缺陷。
 
@@ -212,11 +212,11 @@ keystore 校验的漏洞；对解锁标记位的保护不到位；高通下载�
 本文测试机器是 红米Note3 全网通版，系统的版本为 V7.2.3.0，Android 版本 6.0,内部开发代号 kenzo。Kenzo 在几次的升级后，逐渐关闭了按键进入，`adb reboot dload/edl` 重启进入下载模式的途经，开启了 dm-verity，来保护手机不被破解和刷机。但是通过IDA
 Pro逆向分析 aboot 分区中的 emmc_appsboot.mbn 引导加载程序镜像时，发现了 `reboot-edl`的命令。如图所示：
 
-![reboot-edl\_ command](./media/image7.png)
+![reboot-edl\_ command](/media/image7.png)
 
-正如其命名一样，是标准 fastboot 协议是不支持此命令的，为此需要修改 fastboot 源码。fastboot 源代码在 AOSP 源码树 system/core/fastboot 中。分析 fastboot 源码，命令最后是通过 `fb_queue_command` 发送给 bootloader，修改代码添加对该命令的支持。然后就能成功的重启到edl模式。核心代码示例如图所示：
+正如其命名一样，是标准 fastboot 协议是不支持此命令的，为此需要修改 fastboot 源码。fastboot 源代码在 AOSP 源码树 `system/core/fastboot` 中。分析 fastboot 源码，命令最后是通过 `fb_queue_command` 发送给 bootloader，修改代码添加对该命令的支持。然后就能成功的重启到 edl 模式。核心代码示例如图所示：
 
-![code](./media/image8.png)
+![code](/media/image8.png)
 
 #### 漏洞利用测试过程
 
@@ -236,8 +236,7 @@ Pro逆向分析 aboot 分区中的 emmc_appsboot.mbn 引导加载程序镜像时
 
 若设备能成功开启，则证明完全绕过了 Android 的安全引导机制。System 分区也不在不挂载为虚拟设备，而是真实的物理设备块。如图所示：
 
-![屏幕快照 2017-03-24
-20.05.29](./media/image9.png)
+![real block device](/media/image9.png)
 
 在手机预装行业中，还会对 system 分区镜像进行篡改，然后利用上面的过程也刷写到手机中。同样也可以修改 devinfo 分区的标记位，强制修改手机的状态。这样有了一套对该机型进行刷机预装的方案。
 
