@@ -263,9 +263,9 @@ Pro 机型设计了攻击方法并进行测试。完成了对 Android 安全引�
 
 [^2]:  [IDC. Smartphone VendorMarket Share[EB/OL].](http://www.idc.com/promo/smartphone-market-share/vendor)
     
-[^3]:  [DCCI. 2016年中国Android手机预装软件调查研究报告\[EB/OL\].](http://www.dcci.com.cn/dynamic/view/cid/2/id/1310.html)
+[^3]:  [DCCI. 2016年中国Android手机预装软件调查研究报告[EB/OL].](http://www.dcci.com.cn/dynamic/view/cid/2/id/1310.html)
 
-[^4]:  [PanguTeam. 利用漏洞解锁锤子T1/2手机的bootloader\[EB/OL\].](http://blog.pangu.io/%E5%88%A9%E7%94%A8%E6%BC%8F%E6%B4%9E%E8%A7%A3%E9%94%81%E9%94%A4%E5%AD%90t12%E6%89%8B%E6%9C%BA%E7%9A%84bootloader/)
+[^4]:  [PanguTeam. 利用漏洞解锁锤子T1/2手机的bootloader[EB/OL].](http://blog.pangu.io/%E5%88%A9%E7%94%A8%E6%BC%8F%E6%B4%9E%E8%A7%A3%E9%94%81%E9%94%A4%E5%AD%90t12%E6%89%8B%E6%9C%BA%E7%9A%84bootloader/)
 
 [^5]:  J.J.Drake. Android hacker’s Handbook[M]. TURING,2014.
 
