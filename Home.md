@@ -6,6 +6,7 @@
     - [[Android]]
     - [[Root Evolution]]
     - [[Root History]]
+    - [[Bypass QCOM Secure Boot]]
 
 ## Programming Language
 - [[Java Basics]]
