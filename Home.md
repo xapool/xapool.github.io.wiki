@@ -16,6 +16,7 @@
 - [[Android Basics]]
 
 ## Algorithm
+- [[DSA Notes]]
 - [[Sort]]
 
 
