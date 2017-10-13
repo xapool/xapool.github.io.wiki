@@ -473,6 +473,7 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 
 ## Content Provider
 * 实现跨程序共享数据，通过内容提供器对其数据提供外部访问接口
+
 ### ContentResolver
 * 提供内容的叫内容提供者，接受内容的叫内容解析者 ContentResolver
 * 使用 getContentResolver() 方法得到一个 ContentResolver 的实例

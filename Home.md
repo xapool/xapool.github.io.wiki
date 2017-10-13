@@ -10,7 +10,9 @@
 
 ## Programming Language
 - [[Java Basics]]
+- [[Cpp]]
 - [[Python]]
+- [[Design Pattern]]
 
 ## Develop
 - [[Android Basics]]
