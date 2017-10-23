@@ -425,11 +425,11 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 * JavaScript Object Notation, 相比于 xml 体积更小
 * [{},{}] 每一个大括号代表着一个 JSON 对象，中括号代表着这些对象所组成的 JSON 数组
 * Gson 解析，最外层是大括号时，需要创建一个与 JSON 数据对应的 JavaBean 实体类，用作存储需要解析的数据，然后使用 GSON 对象的 fromJson() 方法, 就把JSON 数据中最外围的这个对象的值传递给了 jb 对象，最后通过 jb 对象取值
-``` java
+```
 JavaBean jb = gson.fromJson(String json, JavaBean.class) 
-``` java
+```
 * 如果 JSON 是一个对象数组，也就是最外层是中括号时，需要借助 TypeToken 将期望解析成的数据类型传入到 formJson() 
-``` java
+```
 Type listType = new TypeToken<List<JavaBean>>(){}.getType();
 List<JavaBean> jb = gson.fromjson(jsonData, listType);
 ```
