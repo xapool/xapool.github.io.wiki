@@ -114,7 +114,7 @@
    1. 从数据源中获取，若是一个 list 列表，则使用 List 的 get 方法
    2. 从适配器中获取，`adapter.getItem(position)`
    3. 从 parent 适配器控件中获取，`parent.getItemAtPosition(position).toString()`
-   4. 或直接从适配器控件中获取 `适配器空间对象.getItemAtPosition(position).toString()`
+   4. 或直接从适配器控件中获取 `适配器控件对象.getItemAtPosition(position).toString()`
 
 #### Spinner
 * 表现为一种列表，主要作用是让用户选择，控件右边一倒三角形
@@ -380,7 +380,7 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 * Android 中有 Serializable 和 Parcelable 两种方式，这两个类都是接口
 * Serializable 是 Java 中常用的方式，使用简单但开销大，需要大量的 IO 操作，适用于对象持久化存储和序列化后通过网络传输。序列化反序列化后是不同的两个对象
 * Parcelable 是 Android 特有的，使用起来比较麻烦，需要实现其中的 writeToParcel 等其它方法，但是效率高，因为是在内存中进行序列化和反序列化，使用的是连续的内存空间，传输也大都只是在内存中进行传输。在系统中如 Intent 把一个对象当做数据 put/get 时，采用的就是此方式
-* Parcelable 序列化和反序列化时，如果数据本身是 IBinder(Binder 实现类) 类型，那么反序列化的结果就是原对象，而不是新建的对象，也就是普通 Binder 和跨进程的 Binder, 在所有客户端获取到是同一个 Binder 实现类的实例。除此之外，在实现类的方法中传递的引用参数指向的对象，在序列化反序列化之后是不同的两个对象
+* Parcelable 序列化和反序列化时，如果数据本身是 IBinder(Binder 的实现类) 类型，那么反序列化的结果就是原对象，而不是新建的对象，也就是普通 Binder 和跨进程的 Binder, 在所有客户端获取到是同一个 Binder 实现类的实例。除此之外，在实现类的方法中传递的引用参数指向的对象，在序列化反序列化之后是不同的两个对象
 * 
 
 ### AIDL
@@ -571,3 +571,8 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * Cmd + Alt + B 跳转到实现
 * 处在断点状态时，光标放在变量处，按Alt + F8，即可查看变量的内容或按住 Alt 键，单击字段或变量
 * 在断点上右键，取消Suspend的勾选，然后勾选上Log evaluated Expression，并在输入框中输入你要打印的日志信息，避免了修改代码
+
+### 版本和 API 对应
+* [代号、标记和细分版本 (Build) 号](https://source.android.com/source/build-numbers?hl=zh-cn)
+* [API 级别](https://developer.android.com/guide/topics/manifest/uses-sdk-element.html?hl=zh-cn)
+
