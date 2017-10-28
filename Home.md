@@ -7,6 +7,7 @@
     - [[Root Evolution]]
     - [[Root History]]
     - [[Bypass QCOM Secure Boot]]
+    - [[Gerrit Setup]]
 
 ## Programming Language
 - [[Java Basics]]
