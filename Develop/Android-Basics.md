@@ -12,16 +12,23 @@
       * [GridView](#gridview)
       * [SimpleAdapter](#simpleadapter)
       * [CursorAdapter](#cursoradapter)
-      * [Adapter](#adapter)
+      * [自定义 Adapter](#自定义-adapter)
    * [菜单](#菜单)
       * [三种菜单](#三种菜单)
       * [PopupWindow](#popupwindow)
       * [AlertDialog](#alertdialog)
       * [CustomDialog](#customdialog)
       * [ListDialog](#listdialog)
+   * [Material Design](#material-design)
+      * [ToolBar](#toolbar)
+      * [NavigationView](#navigationview)
+      * [DrawerLayout](#drawerlayout)
+      * [CoordinatorLayout](#coordinatorlayout)
 * [Activity](#activity)
    * [Activity](#activity-1)
    * [Intent](#intent)
+      * [显式 Intent](#显式-intent)
+      * [隐式 Intent](#隐式-intent)
    * [返回栈 back stack](#返回栈-back-stack)
    * [Activity 四种启动模式](#activity-四种启动模式)
 * [Fragment](#fragment)
@@ -58,11 +65,19 @@
    * [ContentResolver](#contentresolver)
    * [自定义内容提供者](#自定义内容提供者)
 * [CursorLoader](#cursorloader)
+* [Broadcast](#broadcast)
+   * [无序广播](#无序广播)
+   * [有序广播](#有序广播)
+   * [BroadcastReceiver](#broadcastreceiver)
+      * [静态注册](#静态注册)
+      * [动态注册](#动态注册)
+      * [生命周期](#生命周期)
 * [动态权限](#动态权限)
 * [距离单位](#距离单位)
 * [Context](#context)
 * [Android Studio 快捷键](#android-studio-快捷键)
    * [调试技巧](#调试技巧)
+   * [版本和 API 对应](#版本和-api-对应)
 
 ## 四大组件
 * Activity
@@ -200,6 +215,16 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 * AlertDialog 的对话框内容是可供选择的项
 * 通过 setSingleChoiceItems() setMultiChoiceItems()方法设置选择列表和监听
 
+### Material Design
+#### ToolBar
+*
+#### NavigationView
+*
+#### DrawerLayout
+*
+#### CoordinatorLayout
+*
+
 ## Activity
 ### Activity
 * 每添加一个 Activity 都需要在 AndroidManifest.xml 中声明注册
@@ -222,10 +247,48 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 * 在 Activity 中的一个方法中(包括 onCreate)启动一个或多个其它 Activity 时，该方法会被完全执行完之后，这个 Activity 才会进入其它生命周期状态
 
 ### Intent
-* 生成一个 Intent 对象，然后调用 setClass 方法设置所要启动的 Activity，最后调用 startActivity 方法启动 Activity
-* Intent 中最重要的内容是 action 与 data
-* 使用 putExtra() 系列方法向 Intent 对象中存储数据
-* 使用 get***Extra() 系列方法，从 Intent 对象中取出数据，***是数据类型
+* Intent 是 Android 程序中各组件之间进行交互的一种重要方式
+* 一般被用于启动其它组件，启动时还可以指明当前组件想要执行的动作 action，和要传递的数据 data
+* 如启动活动 `startActivity(Intent intent)`，启动服务 `startService(Intent intent)/stopService(Intent intent)`，发送广播 `sendBroadcast(Intent intent)`
+* Action，使用 `setAction()` 方法指明当前组件想要执行的动作或使用 Intent 的构造方法，Intent 有多个构造方法的重载。Android 系统内置了很多 actions，帮助开发者监听或发送一些动作
+* data，使用 `putExtra()` 系列方法向 Intent 对象中存储数据，从而在不同组件之间传递
+* 在另一个组件中，用 `getIntent()` 方法，得到启动这个组件的 Intent 实例，并使用其 `get***Extra()` 系列方法，从 Intent 实例中取出数据，***是数据类型
+* 此外，通过 Intent 还能返回数据给上一个活动。这里启动另一个活动时使用 `startActivityForResult(intent, 1)` 方法，并覆写 `onActivityResult()` 方法，来取得要启动的活动返回的数据。这个 1 就是 requestCode，在 `onActivityResult()` 用于判断数据来源
+* 在另一个活动中，通过一个 Intent 实例，`intent.putExtra()` 放置数据，然后使用 `setResult(RESULT_OK, intent)`，返回数据，最后使用 `finish()` 关闭活动。这个 RESULT_OK 就是 resultCode，在 `onActivityResult()` 中在检查数据来源后，用于判断处理结果是否成功。此外，一般还需要覆写 `onBackPressed()` 方法，防止用户是按返回键回到上一个活动
+
+#### 显式 Intent
+* 生成一个 Intent 对象，然后调用 setClass 方法设置所要启动的 Activity 或 Service
+* 或直接在 new 的时候利用构造函数传入要启动的 *.class，最后调用 startActivity/startService 方法来进行启动
+* 因为这种 Intent 的 “意图” 非常明显，所以被称为显式 Intent
+
+#### 隐式 Intent
+* 并不明确指出要启动哪一个具体组件，而是设定 action 和 category 等信息
+* 然后交由系统去分析这个 Intent，并帮我们找出合适的具体组件来响应
+* 能够响应这个隐式 Intent 的组件，就是配置了 `<intent-filter>` 标签中的内容，指定了同样的 `<action>` 和 `<category>`
+* 只有 `<action>` 和 `<category>` 中的内容同时能够匹配的上 Intent 中指定的 action 和 category 时，这个组件才能够响应该 Intent
+* android.intent.category.DEFAULT，是一种默认的 category，若 Intent 不添加 category，则会自动添加这个 category 到 Intent 对象中
+* 每个 Intent 中只能指定一个 aciton，所以是 setAction() 方法，但却能指定多个 category，所以是 addCategory() 方法
+* 如发送广播，启动系统文件管理器浏览器等，大都使用的是隐式 Intent
+* 此外 Intent 还有一个 `setData()` 方法，传递一个 Uri 对象，用于指定当前 Intent 正在操作的数据，而这些数据通常都是以字符串的形式传入到 `Uri.parse()` 方法中解析完成
+* 对应的在 AndroidManifest 组件的 `<intent-filter>` 标签中再配置一个 `<data>` 标签，用于更精确地指定当前活动能够响应什么类型的数据，`<data>` 标签中主要可以配置以下内容
+   - android:scheme，用于指定数据的协议部分，如 http
+   - android:host，用于指定数据的主机名部分，如 www.baidu.com
+   - android:port，用于指定数据的端口部分
+   - android:path，用于指定主机名和端口之后的部分
+   - android:mimeType，用于指定可以处理的数据类型，允许使用通配符的方式进行指定
+* 合起来就是一个完整的如，`http://www.baidu.com:80/xxxx`。只有 `<data>` 标签中指定的内容和 Intent 中携带的 data 完全一致时，当前活动才能够响应该 Intent
+* 因此，也一般在 `<data>` 标签中都不会指定过多的内容，如上面的例子，一般也就指定 `android:scheme="http"`，数据的协议部分
+* 除 http 协议外，还有 geo、tel 协议等，协议名和后面的部分都是以冒号隔开，如
+```java
+// 打开浏览器，并打开网址
+Intent intent = new Intent(Intent.ACTION_VIEW);
+intent.setData(Uri.parse("http://www.baidu.com"));
+startActivity(intent);
+// 拨打电话界面
+Intent intent = new Intent(Intent.ACTION_DIAL);
+intent.setData(Uri.parse("tel:10010"));
+startActivity(intent);
+```
  
 ### 返回栈 back stack
 * 返回栈中存放的是 Activity 对象，界面显示的是栈顶端的 Activity 对象
@@ -493,6 +556,33 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * 和 AsyncTaskLoader 用法类似，不过 CursorLoader 的针对的就是 Cursor 数据源
 * 就不需要如 AsyncTaskLoader，来继承和覆写这个类
 * 直接在 onCreateLoader() 方法中实例化并返回 CursorLoader 的对象，在实例化过程中传入 uri, 查询参数. 由 CursorLoader 类来完成异步查询
+
+## Broadcast
+* 广播是 Android 对一些系统事件进行广播
+* 广播发送者并不关心接受者是否接收到，也不管接收者接收到后作何处理
+* 广播分为有序广播和无序广播
+* 接收者被称为广播接收器 BroadcastReceiver
+* 系统内置了很多的 Broadcast Acitons，用于帮助开发者监听接收系统内发生的各种事件
+
+### 无序广播
+### 有序广播
+
+### BroadcastReceiver
+* BroadcastReceiver，用于监听被广播的事件（Intent）
+* 实现广播接收器需要继承 BroadcastReceiver 并覆写其中的 `onReceive()` 方法；做为四大组件之一，每个接收器还需要进行注册，注册方式又分为静态注册和动态注册
+* 在 `onReceive()` 方法中，可以通过 Intent 的形参 `intent.getExtras()` 方法等到一个 Bundle 实例，通过该实例可以获取广播的一些具体内容
+
+#### 静态注册
+* 静态注册，就是指在 AndroidManifest 中，如 Activity 一样进行注册，并在 `<receiver>` 标签中设置 `<intent-filter>` 来过滤要接收的事件
+* 发送广播，直接使用 `sendBroadcast(Intent intent)`，intent 对象需要设置同样的 action
+* 这种注册方式，在应用被正常关闭后，也能接收到广播（需要应用打开过一次，首次安装未打开过的应用是接收不到广播的）
+
+#### 动态注册
+* 动态注册，是在代码中使用 `registerReceiver(receiver, filter)/unregisterReceiver(receiver)` 进行随时的注册。`filter` 是一个 IntentFileter 对象，设置 action、category、data 等属性，用来过滤要接收的广播
+* 缺点是因为注册在代码中，无法实现开机启动就接受广播等，但优点是灵活，可以用来更新 Activity 的 UI
+
+#### 生命周期
+* BroadcastReceiver 继承类的实例，在每次接收到广播后，都会重新生成一个实例，在 `onReceive()` 方法执行完成后，该实例不在被使用
 
 ## 动态权限
 * Android 6.0 将权限分为普通权限和危险权限
