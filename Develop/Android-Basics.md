@@ -374,11 +374,9 @@ startActivity(intent);
 * 缺点，也因此只能在 Activity 或 Fragment 中使用，并且不能使用 AsyncTask 的 progress
 * 最终方案，使用 RxJava
 * 使用方法，使用过程中要注意导入的包. 假设这里的泛型是个 Cursor
-```
-1. 实现 LoaderCallbacks<Cursor> 接口, 并实现其中的三个方法，在 onCreateLoader() 方法中使用第三步的实现类实例化并返回 Loader<Cursor> 对象，在 onLoadFinished() 方法中，对得到的数据源进行处理
-2. 初始化 Loader，getLoaderManager().initLoader()，代码就是从此处开始执行的
-3. 继承并覆写 AsyncTaskLoader 类
-```
+    - 实现 LoaderCallbacks<Cursor> 接口, 并实现其中的三个方法，在 onCreateLoader() 方法中使用第三步的实现类实例化并返回 Loader<Cursor> 对象，在 onLoadFinished() 方法中，对得到的数据源进行处理
+    - 初始化 Loader，getLoaderManager().initLoader()，代码就是从此处开始执行的
+    - 继承并覆写 AsyncTaskLoader 类
 
 ### Service
 * Service 不是一个单独的进程和线程，也是工作在主线程之中的，如若避免 ANR，也需要创建新线程
@@ -443,7 +441,7 @@ startActivity(intent);
 * Android 中有 Serializable 和 Parcelable 两种方式，这两个类都是接口
 * Serializable 是 Java 中常用的方式，使用简单但开销大，需要大量的 IO 操作，适用于对象持久化存储和序列化后通过网络传输。序列化反序列化后是不同的两个对象
 * Parcelable 是 Android 特有的，使用起来比较麻烦，需要实现其中的 writeToParcel 等其它方法，但是效率高，因为是在内存中进行序列化和反序列化，使用的是连续的内存空间，传输也大都只是在内存中进行传输。在系统中如 Intent 把一个对象当做数据 put/get 时，采用的就是此方式
-* Parcelable 序列化和反序列化时，如果数据本身是 IBinder(Binder 的实现类) 类型，那么反序列化的结果就是原对象，而不是新建的对象，也就是普通 Binder 和跨进程的 Binder, 在所有客户端获取到是同一个 Binder 实现类的实例。除此之外，在实现类的方法中传递的引用参数指向的对象，在序列化反序列化之后是不同的两个对象
+* Parcelable 序列化和反序列化时，如果数据本身是 IBinder(Binder 本身就是 IBinder 的实现类) 类型，那么反序列化的结果就是原对象，而不是新建的对象，也就是普通 Binder 和跨进程的 Binder, 在所有客户端获取到是同一个 Binder 实现类的实例。除此之外，在实现类的方法中传递的引用参数指向的对象，在序列化反序列化之后是不同的两个对象
 * 
 
 ### AIDL
@@ -565,7 +563,9 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * 系统内置了很多的 Broadcast Acitons，用于帮助开发者监听接收系统内发生的各种事件
 
 ### 无序广播
+*
 ### 有序广播
+*
 
 ### BroadcastReceiver
 * BroadcastReceiver，用于监听被广播的事件（Intent）
@@ -602,12 +602,16 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * 在 Activity 中要传递 Context 时，一般都是使用 this，或者 ***Activity.this
 * 在其他地方使用时，一般使用 View.getContext() 来获取 Activity 对象，Activity.getApplicationContext() 来获取 Application 对象
 * 也可以继承 Application 类并覆写其中的 onCreate() 方法，添加自己的 getContext() 静态方法，最后在 AndroidManifest 中的 application 标签中指定 'android:name'。调用自己的方法来获取 Context
+* 总之，凡是跟 UI 相关的，都应该使用 Activity 做为 Context 来处理；其他的一些操作，Service、Activity、Application 等实例都可以，当然了，得注意 Context 引用的持有，防止内存泄漏
 
 ## Android Studio 快捷键
 * Cmd + delete 删除行
 * Alt + delete 删除单词
-* Alt + 左右箭头 移动一个单词
+* Alt + 左右箭头 在单词间移动光标， + shift 是选中
+* Cmd + 左右箭头 行头行位移动，+ shift 是选中
+* Alt + 上 选中块，下是取消选中
 * Cmd + alt + l 格式化代码
+* Ctrl+ Alt + O 优化导入的类和包
 * Cmd + shift + enter 补全
 * Cmd + 点击 在新窗口中查看方法定义
 * Ctrl + J 在当前窗口查看方法文档
@@ -625,8 +629,6 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * Cmd + Alt + 回车，在当前行上面添加一行
 * Cmd + Shift + Delete 定位到上一次编辑的位置
 * Cmd + Alt + 左右 ，定位到上一次浏览的位置
-* Cmd + Shift + A 查找某个操作
-* Shift + Cmd + O 查找文件
 * Cmd + U 定位到父类或父类中的实现
 * Cmd + Shift + E 最近修改的文件
 * Cmd + E 最近访问的文件
@@ -649,16 +651,26 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * Cmd + Shift + U，大小写转换 
 * Cmd + 回车， 拆分行，添加字符串
 * Cmd + Shift + D, 唤出 Exynap 插件
+* Cmd + J 自动代码
 * [keyboard shortcuts](https://developer.android.com/studio/intro/keyboard-shortcuts.html?hl=zh-cn)
 
-### 调试技巧
-* Menu → Analyze → Analyze Data Flow to Here 或 Cmd + Shift + A 查找此操作，分析选中的变量、参数或字段传递到此处的路径
+### 查找
+* F4 跳转至该变量定义的位置
+* Alt + F7 查看当前元素在工程中的引用
+* Cmd + F7 查看当前元素在当前文件中的引用
+* Cmd + Alt + F7 窗口化查看当前元素在工程中的引用
+* Cmd + Shift + F7 高亮显示匹配的字符
 * Ctrl + Alt + H，显示一个方法被调用的所有可能路径
-* Alt + F7 查看方法的引用
 * Ctrl + H 查看类的继承关系
 * Ctrl + O 查看类中所有方法，覆写方法
 * Cmd + F12 显示整个文件结构，方法和参数
 * Cmd + Alt + B 跳转到实现
+* Shift + F2 跳转到下/上一个错误语句处
+* Cmd + Shift + A 查找某个操作
+* Cmd + Shift + O 查找文件
+
+### 调试技巧
+* Menu → Analyze → Analyze Data Flow to Here 或 Cmd + Shift + A 查找此操作，分析选中的变量、参数或字段传递到此处的路径
 * 处在断点状态时，光标放在变量处，按Alt + F8，即可查看变量的内容或按住 Alt 键，单击字段或变量
 * 在断点上右键，取消Suspend的勾选，然后勾选上Log evaluated Expression，并在输入框中输入你要打印的日志信息，避免了修改代码
 

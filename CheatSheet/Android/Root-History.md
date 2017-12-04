@@ -46,7 +46,7 @@
 * [Chainfire’s Systemless Root for Pixel Phones is Coming](http://www.xda-developers.com/chainfires-systemless-root-for-pixel-phones-is-coming/)
 * [Root is now available for the Google Pixel and Pixel XL: Here’s what Changed and what Works](http://www.xda-developers.com/root-is-now-available-for-the-google-pixel-and-pixel-xl/)
 * [Root for Pixel (XL) / SuperSU v2.78 SR2](https://plus.google.com/+Chainfire/posts/fvEPo42GKXS)
-* 
+* [Pixel 2 & 2XL can now be decrypted in TWRP](https://plus.google.com/+DeesTroy/posts/i33ygUi7tiu)
 
 #### selinux相关
 * [setools-android with sepolicy-inject替代supolicy](http://forum.xda-developers.com/android/software/setools-android-sepolicy-inject-t2977563)
