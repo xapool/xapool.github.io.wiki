@@ -89,17 +89,31 @@
 * View 类是所有控件类的父类
 * findViewById 返回值是一个 View, 经过一次强制类型转换(向下转型), 成为具体的控件
 * 监听器：为控件绑定监听器对象，把监听器的对象做为参数传递
-* 可以对 RadioGroup 和 RadioButton 都设置监听器，RadioButton 的监听器和 Button 一样
 * ImageView 中，scaleType 是缩放类型
 * 关于时间的控件，TimePicker DatePicker 数字时钟 模拟时钟，月份是从零开始
 * SeekBar 和 RatingBar 是 ProgressBar 的子类
-* 按钮的监听器是OnClickListener，是一个 click 动作
-* 单选多选的是 OnCheckedChangeListener，是一个选择动作
 
 ### 布局
 * 布局是可以嵌套的
 * 线性布局， layout_weight 属性为各个子视图分配权重
 * 相对布局，需用 xml 属性指定当前控件相对于另一个控件的位置
+
+### Button
+* 按钮的监听器是 OnClickListener，是一个 click 动作
+
+#### RadioButton
+* 可以对 RadioGroup 和 RadioButton 都设置监听器，RadioButton 的监听器和 Button 一样
+
+#### CheckBox
+* CheckBox 复选框也是继承于 Button
+* 单选多选框的监听器是 OnCheckedChangeListener，是一个选择动作
+
+#### ToggleButton
+* ToggleButton 开关按钮具有选中和未选中两种状态，不同的状态可以设置不同的显示文本
+* 
+
+#### Switch
+* 是 KK 新增的一个控件，类似于 ToggleButton，但具有更强的交互性，不仅支持点击，还可以滑动
 
 ### Toast
 * Toast 的弹出并不影响用户的交换，只是一个简单的提示，不能获得用户焦点
@@ -151,6 +165,13 @@
 * 因此，复用 convertView，同时避免了每次重新加载实例化布局和内存的浪费
 * 采用 ViewHolder 类来存放布局视图中的所有控件，避免了每次执行 findViewById，缩短运行时间
 
+#### RecyclerView
+* balabala。。。
+* 可通过 addOnScrollListener() 方法来对 RecyclerView 的滚动事件设置监听，其监听器有两个可回调的方法
+   - onScrollStateChanged : 滚动状态变化时回调，只在滚动开始和结束时回调
+   - onScrolled : 滚动时回调，在所有的滚动时间中都在回调
+* 
+
 #### GridView
 * 是一个一表格显示资源的控件，在纵向横向上都可以滚动
 * 使用方式上和 ListView 没有太大的区别
@@ -184,9 +205,9 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 ```
 
 ### 菜单
-#### 三种菜单
+#### 多种菜单
 * 相对于 ActionBar, ToolBar 更灵活，不只是固定在屏幕的顶部
-* Menu 的分类，OptionsMenu ContextMenu PopupMenu
+* Menu 的分类，Menu 有 OptionsMenu ContextMenu PopupMenu
 * OptionsMenu ContextMenu, 都是覆写 onCreate***Menu() 方法，PopupMenu 是实例化一个 PopupMenu 对象，然后都是使用菜单布局填充项加载菜单布局 getMenuInflater().inflate()
 * OptionsMenu 是在 ActionBar/ToolBar 右边有一个竖着的三个点，点击弹出菜单项
 * 创建 ContextMenu 菜单，还需要和控件注册绑定，registerForContextMenu()，之后就可以长按控件弹出菜单项，是一个非完全遮挡上一控件的菜单项。通常 ContextMenu 都是和 ListView 或者 GridView 这种适配器控件绑定在一起
@@ -194,15 +215,21 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 * ContextMenu 监听器，onContextItemSelected()
 * PopupMenu 也常和控件配合使用，比如点击一个按钮弹出菜单项，监听器是 OnMenuItemClickListener(), PopupMenu 调用 popupMenu.show() 方法才回显示出来
 
+#### OptionsMenu
+* 
+
+
 #### PopupWindow
-* PopupWindow 是一个弹窗，相比于 AlertDialog 来说，PopupWindow 可以自定义显示位置，布局自定义也比较方便，AlertDialog 是非阻塞线程的，而PopupWindow 是阻塞线程的
+* PopupWindow 是一个弹窗，相比于 AlertDialog 来说，PopupWindow 可以自定义显示位置，布局自定义也比较方便，AlertDialog 是非阻塞线程的，而 PopupWindow 是阻塞线程的
 * 根据 PopupWindow 显示的位置，分为两种，一种是下拉式，是在某个控件的下面。一种是浮动式，显示在其他控件的上面
 * 下拉式，mWindow.showAsDropDown(anchor, xoff, yoff, gravity)
 * 浮动式，mWindow.showAtLocation(contentView, Gravity.BOTTOM, 0, 0)
 * 调用这两个方法之后，弹窗才会显示出来
 
+### 对话框
+* Dialog 对话框有，AlertDialog ProgressDialog
+
 #### AlertDialog
-* Dialog 对话框有，AlertDialog ProgressDialog 
 * AlertDialog 这个类并不能直接实例化对象，需要使用 AlertDialog.Builder 这个静态内部类
 * 使用这个静态内部类的对象调用 create() 方法可返回一个 AlertDialog 对象，然后就可以调用 Dialog 的一些方法了，如 isShowing() dismiss() 等
 * AlertDialog 的 PositiveButton、NegativeButton 的监听器是 DialogInterface.OnClickListener
@@ -217,7 +244,9 @@ View view = getLayoutInflater().inflate(R.layout.list_item, null);
 
 ### Material Design
 #### ToolBar
-*
+* 在 LL 版本时引入，之前的是 ActionBar，相对于 AcitonBar 来说，更加灵活、美观
+* 
+
 #### NavigationView
 *
 #### DrawerLayout
@@ -290,6 +319,25 @@ intent.setData(Uri.parse("tel:10010"));
 startActivity(intent);
 ```
  
+### PreferenceActivity
+* 是一个实现程序设置界面及参数存储的一个 Activity，使用 `addPreferencesFromResource(R.xml.preference)` 来加载要显示的界面，xml 文件在 `res/xml` 目录中，不同于 setContentView
+* 因此这个 preference 的 xml 和 Activity 的布局也不相同，preference 使用了自己的类标签
+    - PreferenceScreen 持久化设置界面的顶级容器，代表一屏，里面可以嵌套屏幕点击跳转到另外一屏
+    - PreferenceCategory 当前屏的分组容器，用来给设置进行分组分栏
+    - CheckBoxPreference、ListPreference、EditTextPreference SwitchPreference、MultiSelectListPreference RingtonPreference 等控件
+* 上述组件都有 key、title、summary、defualtValue 属性，也可以继承这些组件类或 Preference 类来自定义首选项控件
+* 在 xml 中可以直接使用 intent 标签，来启动一个 Activity
+* 这些组件使用 SharedPreferences 进行数据的持久存储，并不需要手动进行提交存储
+* 各组件可通过 dependency 属性标签来设置要依赖的组件
+* 在 PreferenceActivity 中使用 `findPreference()` 方法获取 xml 中的目标 View
+* 组件的监听器有
+    - OnPreferenceClickListener，返回 true 表示点击事件已处理，并且在回调该方法前就以对新值进行了存储
+    - OnPreferenceChangeListener，是响应 preference 的值被改变的事件，当返回值为 true 时，才去更新 preference 的值，若返回 false 则需要自行进行对值的存储与否
+    - OnPreferenceTreeClickListener 属于 android.support.v7。返回值为 true 代表点击事件已成功捕捉，无须执行默认动作或者返回上层调用链，如不跳转至 xml 中默认的 Intent。若为 false 代表执行默认动作并且返回上层调用链，如跳转至 xml 中默认的 Intent。一般具体使用时需要做一个判断，判断是哪个组件的点击事件
+* 如果一个 Preference 控件同时注册了这三个监听器，则先调用 `onPreferenceChange()` 的方法，对新值的存储做处理，然后再调用 `onPreferenceClick()`方法，若该方法返回 true，那就不再调用 `onPreferenceTreeClick` 方法；若 `onPreferenceClick` 方法返回的是 false，则继续调用 `onPreferenceTreeClick` 方法
+* 除了 PreferenceActivity，还有 PreferenceFragment，一般也是结合使用，如跳转到另一屏或多屏设置界面使用 PreferenceFragment
+* PreferenceFragment
+
 ### 返回栈 back stack
 * 返回栈中存放的是 Activity 对象，界面显示的是栈顶端的 Activity 对象
 * 应用中，按返回键时返回的是同一个返回栈的活动，当栈里没有其它活动时，才返回到另一个返回栈
@@ -347,7 +395,7 @@ startActivity(intent);
 
 ### 异步消息处理 Handler
 * Handler、Message、MessageQueue、Looper，是 Android 的消息传递和处理机制
-* 经常用于线程间、服务和 Activity之间的通信
+* 经常用于线程间、服务和 Activity 之间的通信
 * Handler 负责把消息(Message)对象放到消息队列(MessageQueue)中去，Looper 负责从消息队列中取出消息对象，Looper 把取出的消息对象交给与该对象对应的 Handler 处理
 * 一个 Message 对象，对应一个 Handler 对象
 * 在主线程或 Activity 中继承 Handler 类(或内部匿名类)并覆写 handleMessage() 方法，在 WorkerThread 或服务中使用这个继承类对象的 sendMessage(msg) 发送消息
@@ -432,7 +480,7 @@ startActivity(intent);
 * 进程间通信
 
 ### Binder
-* Binder 是 Android 的 IPC 的方式，贯穿于系统各个层面
+* Binder 是 Android 的 IPC 的方式，贯穿于系统各个层面，整体采用 C/S 架构
 * 实质就是把对象从一个进程映射到另一个进程中，从而透明的实现跨进程的调用
 * 下面说到的 Binder 都是指应用层的，在 Service 中使用，分为普通 Binder 和 跨进程 Binder, 普通 Binder 不涉及 IPC
 
@@ -506,7 +554,7 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 
 ### SharedPreference
 * 使用键值对的方式来存储数据，是一个 map 结构的 xml 文件，放在自身应用数据目录下 shared_prefs 的目录中
-* 可通过 getSharedPreferences() 等方法，实例化 SharedPreference 的对象
+* 一般通过 Context 类的 getSharedPreferences() 等方法，实例化 SharedPreference 的对象，此外还有 Activity 类的 getPreferences() 或 PreferenceManager.getDefaultSharedPreferences() 方法来获取对象，`PreferenceManager.getDefaultSharedPreferences()` 一般用于 PreferenceActivity
 * SharedPreference 对象的 edit() 方法可返回一个 SharedPreferences.Editor 对象
 * 通过这个对象可以 put 数据，最后要 editor.commit() 数据
 * SharedPreference 对象的 get***() 方法可通过键来取出值
@@ -534,20 +582,21 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 
 ## Content Provider
 * 实现跨程序共享数据，通过内容提供器对其数据提供外部访问接口
+* 其底层实现也是 Binder
 
 ### ContentResolver
 * 提供内容的叫内容提供者，接受内容的叫内容解析者 ContentResolver
 * 使用 getContentResolver() 方法得到一个 ContentResolver 的实例
-* 这个实例可以使用类似数据库的 CRUD 方法，需传入内容提供者的 URI
+* 这个实例可以使用类似数据库的 CRUD 方法，需传入内容提供者的 URI，也就是 Content URI
 * 同样，使用 query() 方法可返回一个 cursor, 来获取数据
 
 ### 自定义内容提供者
-* 继承并覆写 ContentProvider 类，并覆写其中的抽象方法，共有六个，CRUD 和 onCreate() getType()
+* 继承并覆写 ContentProvider 类，并覆写其中的抽象方法，共有六个，CRUD 和 onCreate() getType()。这六个方法，除了 onCreate() 运行在主线程中外，其它方法都运行在 Binder 线程池中
 * 通常在 onCreate() 方法中完成对数据库的创建和升级操作
-* 在 getType() 方法中根据传入的 URI 参数返回相应的 MIME 类型
-* 并在 AndroidManifest 中注册，指定 URI 的 authority
-* 实例化一个 UriMatcher 静态的对象，在静态代码块中使用 UriMather 的 addURI() 方法，把 authority path 和一个自定义代码传递过去
-* 这样在 CURD 这几个方法中，就可以通过 UriMatcher 的 match() 方法返回的自定义代码来匹配 URI
+* 在 getType() 方法中根据传入的 URI 参数返回相应的 MIME 类型（媒体类型），如果不关注这个方法，可直接返回 nul 或 `*/*`
+* 做为四大组件之一，需要在 AndroidManifest 中注册，指定 URI 的 authority
+* 实例化一个 UriMatcher 静态的对象，在静态代码块中使用 UriMather 的 addURI() 方法，把 authority path 和自定义 code 传递过去
+* 这样在 CURD 这几个方法中，就可以通过 UriMatcher 的 match() 方法返回的自定义代码来匹配具体要访问的是哪个 path(这个 path 可能是不同的表，也可能是同一个表中不同的字段)
 
 ## CursorLoader
 * 是 AsyncTaskLoader 的子类
@@ -608,7 +657,7 @@ List<JavaBean> jb = gson.fromjson(jsonData, listType);
 * Cmd + delete 删除行
 * Alt + delete 删除单词
 * Alt + 左右箭头 在单词间移动光标， + shift 是选中
-* Cmd + 左右箭头 行头行位移动，+ shift 是选中
+* Cmd + 左右箭头 行首行尾移动，+ shift 是选中
 * Alt + 上 选中块，下是取消选中
 * Cmd + alt + l 格式化代码
 * Ctrl+ Alt + O 优化导入的类和包

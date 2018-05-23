@@ -1,6 +1,6 @@
 ## CheatSheet
 - [[Git]]
-- [[Linux Commands]]
+- [[Linux Command]]
 - [[iTerm-2]]
 - Android
     - [[Android]]
@@ -10,13 +10,13 @@
     - [[Gerrit Setup]]
 
 ## Programming Language
-- [[Java Basics]]
-- [[Cpp]]
+- [[Java Basic]]
+- [[Cpp Basic]]
 - [[Python]]
 - [[Design Pattern]]
 
 ## Develop
-- [[Android Basics]]
+- [[Android Basic]]
 
 ## Algorithm
 - [[DSA Notes]]

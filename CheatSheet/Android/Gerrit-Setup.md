@@ -137,7 +137,7 @@ sudo htpasswd -c /etc/apache2/passwords admin # 添加管理员
 
 在这里只能先使用 `sudo htpasswd -m /etc/apache2/passwords newuser`，添加 http 认证，然后待用户登陆过一次后，也就是数据库中有记录后，再使用 `ssh -p 29418 admin@192.168.40.164 gerrit set-account --add-email newuser@email.com newuser`
 
-因为这里使用的是 http 认证，而又没有开启邮件提醒，造成新用户无法自己添加邮箱，所以只能用户登陆过后再通过 `gerrit set-account` 命令的方式直接给用户添加一个邮箱。若可以使用邮件提醒，那么用户直接自己就可以添加，没必要这么麻烦了。当然还可以直接操作数据库 `ssh -p 29418 admin@192.168.40.164 gerrit gsql`，太过危险，谨慎操作。
+因为这里使用的是 http 认证，而又没有开启邮件提醒，造成新用户无法自己添加邮箱，所以只能用户登陆过后再通过 `gerrit set-account` 命令的方式直接给用户添加一个邮箱。若可以使用邮件提醒，那么用户直接自己就可以添加，没必要这么麻烦了。当然还可以直接操作数据库 `ssh -p 29418 admin@192.168.40.164 gerrit gsql`，太过危险，谨慎操作。默认情况下 admin 是不具有修改数据库的权限，需要修改 All-Projects 的权限，在 Global Capabilties 中添加 Access Database 的权限，并赋予给 Administrators 组。
 
 ### 开机启动
 添加到开机启动项：
