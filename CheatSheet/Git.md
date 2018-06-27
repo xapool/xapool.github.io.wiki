@@ -10,4 +10,8 @@
 
 ### 二分查找
     git bisect
+
+### 对某一提交进行修改
+checkout 到这个 commit，进行修改。add 后，使用 `git commit --amend` 进行提交，这样 push 到 gerrit 上后，就更新了原先这个提交所对应 change-id 的内容。
+
     

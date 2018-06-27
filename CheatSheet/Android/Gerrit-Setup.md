@@ -21,6 +21,16 @@
 * [安装 gitweb(可选)](#安装-gitweb可选)
 * [总结](#总结)
 
+## Update
+使用了 [Postfix](https://www.jianshu.com/p/78e2e1914ec1)，在服务器上搭建了一个邮件发送服务器，gerrit 直接使用 localhost 做为 smtpServer 即可。
+```
+[sendemail]
+        smtpServer = localhost
+        from=CodeReview<gerrit@Server-CodeReview>
+```
+
+并且用户可以自己添加邮箱，无需管理员再通过命令行手动给用户添加。当然也可以使用腾讯企业邮箱、163 邮箱做为 smtpServer。
+
 ## 系统环境
 * Ubuntu 16.04 LTS
 * jdk1.8 或 jdk1.7
@@ -47,7 +57,7 @@ sudo update-java-alternatives -s <jname>
 ```shell
 sudo adduser gerrit # 增加一个名为 gerrit 的用户，修改密码的话使用 sudo passwd gerrit
 sudo visudo # 将 gerrit 用户加入到 root 权限组，添加 gerrit  ALL=(ALL:ALL) ALL，编辑之前先将默认编辑器切换为 vim，sudo update-alternatives --config editor
-sudo su gerrit # 切换到该用户下
+sudo su - gerrit # 切换到该用户下
 ```
 
 下载 gerrit war 包，放到 /home/gerrit/ 目录下，并在该目录下新建一个 repo 目录，将镜像代码放到 /home/gerrit/repo/uhomeos 目录下，uhomeos 目录下就是各个 .git 仓库。
