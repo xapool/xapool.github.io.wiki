@@ -22,6 +22,12 @@
 * [总结](#总结)
 
 ## Update
+### 2018/06/29
+使用 HTTP 认证，用户并不能自己修改密码，修改密码或添加用户都得通过 `htpasswd` 命令来操作，比较麻烦。这里可以使用 [htpasswd-editor](https://github.com/kakwa/htpasswd-editor)，通过 Perl CGI 提供的 Web 界面来管理用户。 
+
+需要安装一个模块 [https://metacpan.org/pod/distribution/Apache-Htpasswd/Htpasswd.pm](https://metacpan.org/pod/distribution/Apache-Htpasswd/Htpasswd.pm)。其中可以把脚本放到 apache 默认提供的 CGI 路径 `/usr/lib/cgi-bin` 中，并编辑完善 `/etc/apache2/conf-available/serve-cgi-bin.conf` 配置文件。若 CGI 模块没有启用的话，需启用该模块 `sudo a2enmod cgi`。
+
+### 2018/06/27
 使用了 [Postfix](https://www.jianshu.com/p/78e2e1914ec1)，在服务器上搭建了一个邮件发送服务器，gerrit 直接使用 localhost 做为 smtpServer 即可。
 ```
 [sendemail]
