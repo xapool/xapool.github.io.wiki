@@ -63,24 +63,43 @@
 
 ## java 变量
 * 基本数据类型和引用数据类型
-* 基本数据类型：数值型 int/float/long/double/byte/short、字符型 char、布尔型 bool
+* 基本数据类型
+  - 整型 byte、short、int、long
+  - 浮点型 float、double
+  - 字符型 char
+  - 布尔型 boolean
 * 引用数据类型：class/interface/数组/对象/String
-
 * 变量命名规范: 以下划线、字母或美元符号开头, 大小写敏感，没有长度限制
 * 驼峰命名法：使用有意义的英文单词，若只有一个单词则所有字母都小写，若有多个英文单词组成则从第二个单词开始首字母大写
 
 ## java 基本数据类型
-* 浮点类型分为单精度浮点型和双精度浮点型 float/double
-* 字符型 char, 需由单引号括起来. java 字符串使用 unicode 字符集(Charset)
-* Unicode 字符集为每种语言的每个文字都进行编码，使用十六进制表示，最多允许1114112个字符
-* 因为 Unicode 并未规定最后的二进制如何存储，所以后来有了 UTF-8，UTF-8 是 Unicode的一种编码方式(Encoding)，规定了二进制的存储
+* 浮点类型分为单精度浮点型和双精度浮点型 float、double
+* 字符型 char, 需由单引号括起来，占用两个字节，存储的是 unicode 码，英文的话就是 ASCII 码
+* java 中字符使用 unicode 字符集(Charset)，Unicode 字符集为每种语言的每个文字都进行编码，使用十六进制表示，最多允许 1114112 个字符，向下兼容 ASCII，采用两个字节来表示一个字符。因为 Unicode 并未规定最后的二进制如何进行存储，所以有了 UTF-8 UTF-16 等编码方式，UTF-8 UTF-16 都是 Unicode 的一种编码方式(Encoding)，规定了二进制的存储
+* UTF-16 是 JVM 内部使用的字符编码方式
+* 虽然 String 是由 char 组成，但在进行读写时依据编码方式的不同，字符串内中英文会占用不同的字节，英文一般都是占用一个字节，而中文就有区别了，因此读写时要注意编码方式
+  - GBK，中文占用两个字节，英文一个字节
+  - UTF-8，中文占用三个字节，英文一个字节
+  - utf-16be 和 utf-16le，中英文各两个字节
+  - UTF-16，中英文各占两个字节，若字符串中包含中文，则会默认添加两个字节的前缀来区分大小端
 * byte short int long 分别占用 1 2 4 8 字节，第一个比特位用来表示正负
-* 常量的三种表示形式：十进制直接写、八进制以0开头、十六进制以0x开头
-* float/double 分别占用4 8字节
-* 整数字面量为整型（int) 小数字面量为双精度浮点型（double),如果把小数赋值给 float 类型需要在小数后面加上 F,表示小数不再是 double类型
+* 常量的三种表示形式：十进制直接写、八进制以 0 开头、十六进制以 0x 开头
+* float double 分别占用 4 8 字节
+* 整数字面量为整型（int) 小数字面量为双精度浮点型（double),如果把小数赋值给 float 类型需要在小数后面加上 F,表示小数不再是 double 类型
 * 在四则运算时，运算结果以其中表数范围最大的数据类型为准,如果等号左侧定义的数据类型表数范围小于等号右侧的运算结果类型的范围，则编译报错
 * 表数范围 double > float > long > int > char > short > byte 
 * 使用强制类型转换时，如果结果数值范围超出要转换的类型表数范围，有可能在编译时不会报错，但会导致计算出的最后结果是错误的
+
+## java 中的编码
+* javac 编译源码文件时，可通过 `-encoding utf-8` 指定文件的编码格式，以正确读取文件
+* 编译成的 class 文件，统一是 utf-8 编码的，为了更紧凑
+* 运行时 class 文件时，可通过 `-Dfile.encoding=utf-8` 指定虚拟机运行时的编码方式 `Charset.defaultCharset()`。代码中的字符/字符串以 utf-16 存储在内存中
+* 若都不指定，则是使用操作系统属性的编码方式读取源文件和运行虚拟机
+* 读取字符/字符串数据时，可指定编码方式，转换为所期望的编码输出
+* 当使用 System.out 输出时，也会将内存中的 utf-16 转换为虚拟机运行时的编码方式进行输出，但有可能和控制台或终端的编码方式不一样，导致乱码
+* 参考
+  - [从外部编码的角度再议 Java 乱码问题](https://www.ibm.com/developerworks/cn/java/java-random-code-from-the-perspective-of-compilation/index.html)
+  - [java编码转换过程](http://wiki.jikexueyuan.com/project/java-chinese-garbled-solution/java-code-conversion-process.html)
 
 ## java 运算符表达式
 * 算术运算符 关系运算符 布尔逻辑运算符 位运算符 赋值运算法/扩展赋值运算符 字符串连接运算符
